@@ -2,6 +2,9 @@ name: 发布个人站
 run-name: ${{ inputs.operation }} · ${{ inputs.revision || 'main / previous' }}
 
 on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/publish.yml"]
   workflow_dispatch:
     inputs:
       operation:
@@ -24,14 +27,14 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.before == '71bfc78acc323a2d4b9c36d4669018d73ff72ab6')
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       DEPLOY_HOST: '47.111.109.82'
       DEPLOY_USER: portfolio-deploy
-      OPERATION: ${{ inputs.operation }}
-      REVISION: ${{ inputs.revision }}
+      OPERATION: ${{ inputs.operation || 'deploy' }}
+      REVISION: ${{ github.event.before || inputs.revision }}
     steps:
       - name: 读取仓库
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
