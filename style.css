@@ -476,3 +476,18 @@ body[data-technology-hidden="true"] .portfolio-modules { grid-template-columns: 
 /* Current Turtle Soup case study: keep single scene captures readable. */
 .turtle-topic .turtle-art-grid:has(> figure:only-child){grid-template-columns:1fr}
 @media(max-width:640px){.turtle-topic .turtle-art-grid{grid-template-columns:1fr}}
+
+/* Work history */
+.timeline .current-employer::before {
+  width: 7px; height: 7px; left: -4px; top: 7px;
+  border-radius: 50%; box-shadow: 0 0 0 4px #71dfed1a;
+}
+.timeline .current-employer .employment-status { color: var(--cyan); font-size: 12px; letter-spacing: .08em; }
+.timeline .current-employer h4 { font-size: 20px; margin-top: 4px; }
+.timeline .employment-dates, .timeline time { color: var(--cyan); font-size: 12px; font-variant-numeric: tabular-nums; }
+.timeline .experience-duties { font-size: 13px; line-height: 1.8; }
+.timeline article > p { font-size: 13px; }
+@media (max-width: 640px) {
+  .timeline .experience-duties, .about-intro > p:not(.eyebrow) { font-size: 14px; line-height: 1.8; }
+  .timeline article { padding-left: 17px; }
+}
